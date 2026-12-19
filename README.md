@@ -156,16 +156,13 @@ erDiagram
 
 GitHub Pages รันได้แค่ HTML/CSS/JS **รัน PHP + MySQL ไม่ได้** จึงใช้ GitHub เก็บโค้ด แล้วนำไปวางบนโฮสต์ที่รองรับ PHP
 
-### 1) เอาโค้ดขึ้น GitHub
-สร้าง repository เปล่าบน github.com แล้วรันในโฟลเดอร์นี้
+### 1) โค้ดบน GitHub
+อยู่ที่ https://github.com/krittui/portfolio-health-erp (public) — แก้โค้ดแล้วอัปเดตขึ้น GitHub ด้วย
 
 ```powershell
-git init
 git add .
-git commit -m "Portfolio Health ERP"
-git branch -M main
-git remote add origin https://github.com/<ชื่อคุณ>/portfolio-health-erp.git
-git push -u origin main
+git commit -m "อธิบายสิ่งที่แก้"
+git push
 ```
 `config.local.php` ถูก `.gitignore` ไว้ รหัสผ่านฐานข้อมูลจริงจะไม่ขึ้น GitHub
 
@@ -175,7 +172,10 @@ git push -u origin main
 3. **phpMyAdmin** → Import `database/schema.sql` แล้ว `database/seed.sql`
 4. **File Manager** (หรือ FTP ด้วย FileZilla) → อัปโหลดทุกไฟล์ในโฟลเดอร์นี้เข้า `htdocs/`
 5. คัดลอก `config.local.example.php` เป็น `config.local.php` บน server แล้วใส่ค่าจากข้อ 2 (`db_port` = `3306`, `debug` = `false`)
-6. เปิดโดเมนของคุณ → แชร์ลิงก์ได้เลย
+6. เปิดโดเมนของคุณ → แชร์ลิงก์ได้เลย (ใส่ลิงก์ไว้ในช่อง Website ของ repo บน GitHub ด้วย คนที่เข้า repo จะกดเปิดเว็บได้ทันที)
+7. แก้โค้ดภายหลัง: `git push` ขึ้น GitHub แล้วอัปโหลดเฉพาะไฟล์ที่แก้ทับใน `htdocs/` (InfinityFree ไม่ดึงจาก GitHub ให้เอง)
+
+> โฮสต์ฟรีอาจหลับ/ช้าบ้าง และ InfinityFree อาจปิดบัญชีที่ไม่มีการใช้งานนาน ๆ — ถ้าต้องการให้เปิดได้แน่นอนตลอด ใช้โฮสต์เสียเงินราคาถูก (PHP + MySQL) ขั้นตอนเหมือนกันทุกอย่าง
 
 ### 2b) เซิร์ฟเวอร์ภาควิชา (win.ie.eng.chula.ac.th)
 อัปโหลดโฟลเดอร์ไปไว้ใต้ `~monday_2026/M2/` เหมือนโปรเจกต์เดิม import SQL ผ่าน phpMyAdmin ของภาควิชา
